@@ -161,7 +161,7 @@ window.CPH = {
       "text": "Microneedling kan forbedre hudens struktur over et forløb af behandlinger. Resultatet afhænger af arrenes type og dybde – dybe ar bør vurderes af en hudlæge.",
       "services": ["microneedling", "advanced"] },
     { "title": "Eksem og psoriasis i ansigtet",
-      "text": "Skånsom pleje og rådgivning om hudpleje som supplement til din læges behandling. Nancy har deltaget i et onlinekursus om atopisk dermatitis.",
+      "text": "Skånsom pleje og rådgivning om hudpleje som supplement til din læges behandling. Nancy har deltaget i et kursus om atopisk dermatitis.",
       "services": ["proskin30", "proskin60"] },
     { "title": "Mænd og teenagere",
       "text": "Ansigtsbehandling er også for mænd og unge – fx mod uren hud, fedtet hud eller som en grundig dybderens.",
