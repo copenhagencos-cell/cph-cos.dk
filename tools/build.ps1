@@ -58,7 +58,7 @@ function Footer([string]$page) {
   <div class="wrap">
     <div class="footer-grid">
       <div><h4>$(Esc $B.name)</h4>
-        <p>Professionelle skønhedsbehandlinger i $(Esc $B.area). Behandlinger udføres midlertidigt i diskrete og trygge omgivelser, mens vi søger godkendt kliniklokale. $(Esc $B.addressNote)</p></div>
+        <p>Jeg er i gang med at finde et lokale til klinikken. Du får oplyst adressen, når din booking er bekræftet. Tak, fordi du støtter min klinik.</p></div>
       <div><h4>Kontakt</h4><ul>
         <li><a href="tel:$($B.phoneLink)">Tlf. $(Esc $B.phone)</a></li>
         <li><a href="$wa" target="_blank" rel="noopener">WhatsApp</a></li>
