@@ -1,4 +1,4 @@
-﻿# Build script for cph-cos.dk
+# Build script for cph-cos.dk
 # Reads data/site.json and writes it into the pages, so prices, menu, FAQ and Google data
 # are plain HTML that search engines and AI crawlers can read without JavaScript.
 #
@@ -26,7 +26,7 @@ function Duration([int]$m) { if ($m -lt 60) { "$m min" } else { $h = [Math]::Flo
 $navLinks = @(
   @('/', 'Forside', 'home'),
   @('behandlinger.html', 'Behandlinger & priser', 'behandlinger'),
-  @('tilbud.html', 'Tilbud -20 %', 'tilbud'),
+  @('tilbud.html', 'Tilbud -10 %', 'tilbud'),
   @('permanent-makeup.html', 'Permanent makeup', 'pmu'),
   @('om.html', 'Om mig', 'om'),
   @('kontakt.html', 'Kontakt', 'kontakt')
@@ -69,7 +69,7 @@ function Footer([string]$page) {
       <div><h4>Information</h4><ul>
         <li><a href="booking.html">Book tid</a></li>
         <li><a href="behandlinger.html">Behandlinger & priser</a></li>
-        <li><a href="tilbud.html">Tilbud: 20 % på første besøg</a></li>
+        <li><a href="tilbud.html">Tilbud: 10 % på alle behandlinger</a></li>
         <li><a href="ansigtsbehandling-kobenhavn.html">Ansigtsbehandling & microneedling</a></li>
         <li><a href="vipper-og-bryn.html">Lash lift & brow lamination</a></li>
         <li><a href="permanent-makeup.html">Permanent makeup bryn</a></li>
@@ -220,7 +220,7 @@ function OfferTable {
 @"
 <h2 id="tilbud-$($c.id)">$(Esc $c.name) – tilbud</h2>
 <div class="table-scroll"><table class="package-table offer-table">
-<thead><tr><th>Behandling</th><th class="num">Normalpris</th><th class="num">Første besøg (-$pct %)</th><th class="num"></th></tr></thead>
+<thead><tr><th>Behandling</th><th class="num">Normalpris</th><th class="num">Tilbudspris (-$pct %)</th><th class="num"></th></tr></thead>
 <tbody>
 $rows
 </tbody></table></div>
@@ -288,7 +288,7 @@ $packageLines = ($J.packages | ForEach-Object { "- $($_.name): $(Price $_.price)
 $intro = @"
 # $($B.name)
 
-> Skønhedsklinik i Herlev ved København drevet af lægeeksamineret kosmetolog og hudterapeut $($B.owner). Ansigtsbehandlinger, microneedling, vipper og bryn, massage (kun for kvinder) og permanent makeup til bryn og læber. Book online eller på telefon. Nye kunder får $($J.offer.firstVisitPercent) % rabat på første besøg.
+> Skønhedsklinik i Herlev ved København drevet af lægeeksamineret kosmetolog og hudterapeut $($B.owner). Ansigtsbehandlinger, microneedling, vipper og bryn, massage (kun for kvinder) og permanent makeup til bryn og læber. Book online eller på telefon. Alle kunder får $($J.offer.firstVisitPercent) % rabat på alle behandlinger fra 2. december 2026.
 
 - Område: $($B.area). $($B.addressNote)
 - Åbningstider: ingen faste åbningstider, tider efter aftale
@@ -316,7 +316,7 @@ $intro
 
 ## Sider
 - [Behandlinger og priser](${site}behandlinger.html): alle behandlinger med pris og varighed, hudproblemer og klippekort
-- [Tilbud: $($J.offer.firstVisitPercent) % på første besøg](${site}tilbud.html): normalpris og tilbudspris for alle behandlinger
+- [Tilbud: $($J.offer.firstVisitPercent) % på alle behandlinger](${site}tilbud.html): normalpris og tilbudspris for alle behandlinger
 - [Ansigtsbehandling og microneedling i Herlev](${site}ansigtsbehandling-kobenhavn.html): priser, hudproblemer, microneedling
 - [Lash lift og brow lamination i Herlev](${site}vipper-og-bryn.html): priser, holdbarhed og efterpleje
 - [Permanent makeup bryn](${site}permanent-makeup.html): powder/ombré, combo brows, Blade + Shade, heling og pleje
