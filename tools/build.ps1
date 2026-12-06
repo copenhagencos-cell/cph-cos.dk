@@ -1,4 +1,4 @@
-# Build script for cph-cos.dk
+﻿# Build script for cph-cos.dk
 # Reads data/site.json and writes it into the pages, so prices, menu, FAQ and Google data
 # are plain HTML that search engines and AI crawlers can read without JavaScript.
 #
@@ -73,6 +73,7 @@ function Footer([string]$page) {
         <li><a href="ansigtsbehandling-kobenhavn.html">Ansigtsbehandling & microneedling</a></li>
         <li><a href="vipper-og-bryn.html">Lash lift & brow lamination</a></li>
         <li><a href="permanent-makeup.html">Permanent makeup bryn</a></li>
+        <li><a href="permanent-makeup-laeber.html">Permanent makeup læber</a></li>
         <li><a href="faq.html">Spørgsmål & svar</a></li>
         <li><a href="kontakt.html#gavekort">Gavekort</a></li>
         <li><a href="handelsbetingelser.html">Handelsbetingelser & afbud</a></li>
@@ -90,7 +91,7 @@ function PriceItem($s, [bool]$comingSoon) {
     '<span class="btn btn-small btn-outline" aria-disabled="true" style="opacity:.5;cursor:default">Snart</span>'
   } else { "<a class=""btn btn-small"" href=""booking.html?service=$($s.id)"">Book</a>" }
   $desc = if ($s.desc) { "<p>$(Esc $s.desc)</p>" } else { '' }
-  "<li class=""price-item""><div><h4>$(Esc $s.name)</h4>$desc</div><div class=""price-meta""><strong>$(Price $s.price)</strong><small>$(Duration $s.duration)</small></div>$book</li>"
+  "<li class=""price-item""><div><h4>$(Esc $s.name)</h4>$desc</div><div class=""price-meta"">$(if ($script:ShowSale -and $s.salePrice) { "<strong>$(Price $s.salePrice)</strong><small>før $(Price $s.price) · $(Duration $s.duration)</small>" } else { "<strong>$(Price $s.price)</strong><small>$(Duration $s.duration)</small>" })</div>$book</li>"
 }
 
 function PriceList($list, [bool]$comingSoon) {
@@ -236,7 +237,7 @@ $blocks = @{
   'cards' = (Cards); 'cat-nav' = (CatNav); 'prices' = (PriceSections); 'packages' = (Packages)
   'faq' = (FaqHtml $J.faq); 'faq-ld' = ''; 'faq-all' = (FaqGrouped); 'faq-all-ld' = (FaqLd $faqAll); 'offers-ld' = (OffersLd $J.categories)
   'faq-pmu' = (FaqHtml $J.faqPmu); 'faq-pmu-ld' = ''
-  'pmu-prices' = (PriceList @($J.services | Where-Object { $_.cat -eq 'pmu' }) $false)
+  'pmu-prices' = (& { $script:ShowSale = $true; PriceList @($J.services | Where-Object { $_.cat -eq 'pmu' }) $false; $script:ShowSale = $false })
   'offer-table' = (OfferTable); 'offer-pct' = "$pct"
   'prices-ansigt' = (CatPrices 'ansigt'); 'prices-vipper-bryn' = (CatPrices 'vipper-bryn'); 'skin-problems' = (SkinProblems)
   'faq-ansigt' = (FaqGroup 'Ansigtsbehandlinger'); 'faq-vipper-bryn' = (FaqGroup 'Vipper og bryn')
@@ -320,7 +321,7 @@ $intro
 - [Ansigtsbehandling og microneedling i Herlev](${site}ansigtsbehandling-kobenhavn.html): priser, hudproblemer, microneedling
 - [Lash lift og brow lamination i Herlev](${site}vipper-og-bryn.html): priser, holdbarhed og efterpleje
 - [Permanent makeup bryn](${site}permanent-makeup.html): powder/ombré, combo brows, Blade + Shade, heling og pleje
-- [Permanent makeup læber](${site}permanent-makeup-laeber.html): full lip color, shaded lip liner, ombré lips, lip blush og aquarelle lips, 2.000 kr. pr. behandling, heling og pleje
+- [Permanent makeup læber](${site}permanent-makeup-laeber.html): full lip color, shaded lip liner, ombré lips, lip blush og aquarelle lips, decemberpris 1.800 kr. (2.000 kr. før 10 % rabat), heling og touch-up
 - [Book tid online](${site}booking.html): vælg behandling, dag og tidspunkt
 - [Spørgsmål og svar](${site}faq.html): booking, priser, afbud og behandlinger
 - [Om kosmetologen](${site}om.html): uddannelse, certifikater og erfaring

@@ -66,14 +66,14 @@
     { "id": "aromamassage", "cat": "krop", "name": "Aromavelvære / europæisk kropsmassage", "duration": 60, "price": 500,
       "desc": "Afslappende massage med varme, aromatiske olier." },
 
-    { "id": "pmu-combo", "cat": "pmu", "name": "Combo brows", "duration": 180, "price": 2000,
+    { "id": "pmu-combo", "cat": "pmu", "name": "Combo brows", "duration": 180, "price": 2000, "salePrice": 1800,
       "desc": "Hårstrøg i fronten og blød shading i resten af brynet." },
-    { "id": "pmu-blade-shade", "cat": "pmu", "name": "Blade + Shade", "duration": 150, "price": 2000,
+    { "id": "pmu-blade-shade", "cat": "pmu", "name": "Blade + Shade", "duration": 150, "price": 2000, "salePrice": 1800,
       "desc": "Microblading kombineret med shading for ekstra dybde og definition." },
-    { "id": "pmu-ombre", "cat": "pmu", "name": "Powder / ombré brows", "duration": 120, "price": 2000,
+    { "id": "pmu-ombre", "cat": "pmu", "name": "Powder / ombré brows", "duration": 120, "price": 2000, "salePrice": 1800,
       "desc": "Maskinbaseret shading med blød farveovergang – lysere i fronten, mørkere i halen." },
-    { "id": "pmu-korrektion", "cat": "pmu", "name": "Korrektion inkl. nyt bryndesign", "duration": 120, "price": 3500,
-      "desc": "Korrektion af tidligere permanent makeup med opmåling, formgivning og nyt bryndesign." }
+    { "id": "pmu-korrektion", "cat": "pmu", "name": "Korrektion af eksisterende bryn inkl. opfriskning af farven", "duration": 120, "price": 3500, "salePrice": 3150,
+      "desc": "Korrektion og opfriskning af farven på eksisterende permanent makeup bryn – med opmåling og formgivning." }
   ],
 
   "packages": [
@@ -169,7 +169,7 @@
 
   "faqPmu": [
     { "q": "Hvad koster permanent makeup bryn?",
-      "a": "Permanent makeup bryn koster 2.000 kr. for powder/ombré brows, combo brows og Blade + Shade. Korrektion af tidligere permanent makeup inkl. nyt bryndesign koster 3.500 kr. Priserne er vejledende, og den endelige pris aftales ved konsultationen." },
+      "a": "Permanent makeup bryn koster 2.000 kr. for powder/ombré brows, combo brows og Blade + Shade – i december 1.800 kr. med 10 % decemberrabat. Korrektion af eksisterende bryn inkl. opfriskning af farven koster 3.500 kr. – i december 3.150 kr. Priserne er vejledende, og den endelige pris aftales ved konsultationen." },
     { "q": "Hvad er powder brows / ombré brows?",
       "a": "Powder brows og ombré brows er stort set samme teknik: pigmentet lægges med maskine som en blød shading, der er lysere i fronten og mørkere i halen. Resultatet ligner let pudret brynsminke og passer til alle hudtyper – især kombineret og fedtet hud." },
     { "q": "Er permanent makeup sikkert?",
