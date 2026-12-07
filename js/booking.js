@@ -8,6 +8,30 @@
   var cfg = CPH.booking;
   var root = document.getElementById("booking-root");
 
+  // Contact mode ("mode": "contact", current since 2026-12-07): no online booking. Nancy wants personal
+  // contact with every customer before an appointment is confirmed, so the page shows phone and WhatsApp.
+  if (cfg.mode === "contact") {
+    var escC = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    var preC = new URLSearchParams(location.search).get("service");
+    var svcC = preC && CPH.serviceById(preC);
+    var Bc = CPH.business;
+    var waText = svcC ? "?text=" + encodeURIComponent("Hej Nancy, jeg vil gerne aftale en tid til " + svcC.name + ".") : "";
+    root.innerHTML =
+      '<div class="panel ep-panel center">' +
+        '<h2>Aftal en tid med mig</h2>' +
+        '<p class="lead" style="margin:0 auto 20px">Kontakt mig på telefon eller WhatsApp for at aftale en tid.</p>' +
+        (svcC ? '<p class="ep-chosen">Du har valgt: <strong>' + escC(svcC.name) + '</strong> · ' + (svcC.salePrice ? escC(CPH.formatPrice(svcC.salePrice)) + ' (normalpris ' + escC(CPH.formatPrice(svcC.price)) + ')' : escC(CPH.formatPrice(svcC.price))) +
+          ' · ' + escC(CPH.formatDuration(svcC.duration)) + '</p>' : '') +
+        '<p class="hero-actions" style="justify-content:center;margin:0 0 20px">' +
+          '<a class="btn" href="' + escC(cfg.whatsapp + waText) + '" target="_blank" rel="noopener">Skriv på WhatsApp</a> ' +
+          '<a class="btn btn-outline" href="tel:' + escC(Bc.phoneLink) + '">Ring ' + escC(Bc.phone) + '</a>' +
+        '</p>' +
+        '<p class="muted">Du kan også skrive til <a href="mailto:' + escC(Bc.email) + '">' + escC(Bc.email) + '</a>. ' +
+          'Jeg vender tilbage hurtigst muligt, og vi aftaler en tid, der passer dig. Der er ingen faste åbningstider.</p>' +
+      '</div>';
+    return;
+  }
+
   if (cfg.mode === "easypractice" && cfg.easyPracticeUrl) {
     var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
     var pre = new URLSearchParams(location.search).get("service");

@@ -102,6 +102,7 @@ section { padding: 96px 0; }
 .nav .btn { color: var(--ink); background: var(--white); border: 1px solid var(--white); padding: 10px 22px; min-height: 42px; }
 .nav .btn:hover { background: var(--sand); border-color: var(--sand); color: var(--ink); }
 .header-book { display: none; }
+.nav a.nav-mobile { display: none; }
 .nav-toggle { display: none; background: none; border: 0; padding: 10px; margin-right: -10px; cursor: pointer; }
 .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--white); margin: 5px 0; transition: transform .2s, opacity .2s; }
 
@@ -121,6 +122,7 @@ section { padding: 96px 0; }
   }
   .nav.open { transform: translateY(0); }
   .nav a { padding: 16px 0; font-size: .85rem; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .nav a.nav-mobile { display: block; }
   .nav a[aria-current="page"] { border-bottom-color: rgba(255,255,255,.1); color: var(--sand); }
   .nav .btn { margin-top: 20px; }
   .nav-open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
@@ -218,6 +220,8 @@ section { padding: 96px 0; }
 .ticks li { padding: 8px 0 8px 30px; position: relative; border-bottom: 1px solid var(--line); }
 .ticks li:last-child { border-bottom: 0; }
 .ticks li::before { content: "✦"; position: absolute; left: 0; color: var(--sand); }
+.ticks-num { counter-reset: tn; padding-left: 0 !important; }
+.ticks-num li::before { counter-increment: tn; content: counter(tn) "."; font-weight: 600; }
 
 /* Stats / values */
 .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 48px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -281,6 +285,22 @@ section { padding: 96px 0; }
 .package-table s { color: var(--text-soft); }
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 @media (max-width: 600px) { .package-table th, .package-table td { padding: 12px 12px; font-size: .88rem; } }
+/* Offer tables on phones: one card per treatment, no sideways scrolling */
+@media (max-width: 600px) {
+  .table-scroll:has(.offer-table) { overflow-x: visible; }
+  .offer-table thead { display: none; }
+  .offer-table, .offer-table tbody { display: block; width: 100%; }
+  .offer-table tr { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: baseline; padding: 14px 14px; border-bottom: 1px solid var(--line); }
+  .offer-table tr:last-child { border-bottom: 0; }
+  .offer-table td { display: block; padding: 0; border: 0; }
+  .offer-table td:first-child { grid-column: 1 / -1; font-size: .95rem; }
+  .offer-table td:nth-child(2) { text-align: left; }
+  .offer-table td:nth-child(2)::before { content: "Normalpris "; color: var(--text-soft); }
+  .offer-table td:nth-child(3) { font-size: 1.05rem; }
+  .offer-table td:nth-child(4):empty, .offer-table td.na { display: none; }
+  .offer-table td:nth-child(4) { grid-column: 1 / -1; text-align: left; margin-top: 6px; }
+  .offer-table td:nth-child(4) .btn { width: 100%; }
+}
 
 /* Booking */
 .steps { display: flex; justify-content: center; gap: 6px; margin: 0 auto 40px; flex-wrap: wrap; counter-reset: step; list-style: none; padding: 0; }
@@ -405,7 +425,7 @@ input:focus, textarea:focus, select:focus { outline: 2px solid var(--sand); outl
 
 /* Certificate */
 .cert { margin: 0; }
-.cert img { border-radius: var(--radius); box-shadow: var(--shadow); width: 100%; aspect-ratio: auto; object-fit: contain; background: var(--white); }
+.cert img { border-radius: var(--radius); box-shadow: var(--shadow); width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; background: var(--white); }
 .cert figcaption { font-size: .85rem; color: var(--text-soft); margin-top: 10px; text-align: center; }
 .split .cert img { aspect-ratio: auto; }
 /* Portrait shown whole (no crop), smaller beside the text */

@@ -13,7 +13,8 @@
   },
 
   "booking": {
-    "mode": "easypractice",
+    "mode": "contact",
+    "whatsapp": "https://wa.me/4528689384",
     "calLink": "nancy-p9higd",
     "easyPracticeUrl": "https://system.easypractice.net/book/copenhagen-cosmetology",
     "slotStep": 30,
@@ -93,17 +94,15 @@
     { "group": "Booking og praktisk", "q": "Hvor ligger klinikken?",
       "a": "Copenhagen Cosmetology ligger i Herlev ved København og har kunder fra Herlev, Ballerup, Gladsaxe og hele Københavns omegn. Jeg er i gang med at finde et lokale til klinikken. Du får oplyst adressen, når din booking er bekræftet." },
     { "group": "Booking og praktisk", "q": "Hvordan booker jeg tid?",
-      "a": "Du kan booke online døgnet rundt på booking-siden, ringe på 28 68 93 84 eller skrive til copenhagencos@gmail.com. Der er ingen faste åbningstider – tiden aftales efter dine ønsker." },
+      "a": "Kontakt mig på telefon eller WhatsApp for at aftale en tid: ring på 28 68 93 84, skriv på WhatsApp eller skriv til copenhagencos@gmail.com. Der er ingen faste åbningstider – tiden aftales efter dine ønsker." },
     { "group": "Booking og praktisk", "q": "Hvad er afbudspolitikken?",
       "a": "Afbud skal ske senest 24 timer før din aftale. Ved afbud samme dag betales 50 % af behandlingens pris, og ved udeblivelse betales 100 %." },
     { "group": "Booking og praktisk", "q": "Hvordan kan jeg betale?",
-      "a": "Du betaler ved behandlingen med MobilePay eller kontant. Klippekort og gavekort betales forud." },
+      "a": "Du betaler ved behandlingen med MobilePay eller kontant. Klippekort betales forud." },
     { "group": "Booking og praktisk", "q": "Hvem udfører behandlingerne?",
       "a": "Alle behandlinger udføres af Phattree Nancy Jensen, lægeeksamineret kosmetolog og hudterapeut (Nordsjællands Kosmetologskole, 2021) med 10 års erfaring i branchen." },
     { "group": "Booking og praktisk", "q": "Hvilke produkter bruger I?",
       "a": "Vi arbejder med kvalitetsmærker som Dermalogica, Decléor, Lycon, Elleebana og CND. Produkterne er fri for parabener, sulfater og skadelige kemikalier." },
-    { "group": "Booking og praktisk", "q": "Kan jeg købe et gavekort?",
-      "a": "Ja. Et gavekort kan bruges til alle behandlinger – ansigtsbehandlinger, vipper og bryn, massage og permanent makeup. Bestil det på e-mail copenhagencos@gmail.com eller tlf. 28 68 93 84." },
     { "group": "Ansigtsbehandlinger", "q": "Hvor ofte skal man få en ansigtsbehandling?",
       "a": "Hudens naturlige fornyelse tager ca. 4 uger, så mange får en ansigtsbehandling hver 4.–6. uge. Ved et forløb mod fx akne eller uren hud kan det være oftere i starten. Vi lægger en plan sammen ved første behandling." },
     { "group": "Ansigtsbehandlinger", "q": "Kan en kosmetolog hjælpe mod akne?",
@@ -185,6 +184,6 @@
     { "q": "Kan jeg stadig bruge makeup?",
       "a": "Ja – men ikke på det behandlede område de første 7–10 dage, mens huden heler. Derefter kan du bruge makeup som normalt, men de fleste oplever, at de ikke længere behøver brynsminke." },
     { "q": "Hvordan booker jeg permanent makeup?",
-      "a": "Book online på booking-siden under PMU, eller ring på tlf. 28 68 93 84 eller skriv til copenhagencos@gmail.com. Behandlingen starter med opmåling, formgivning og farvevalg, og den endelige pris aftales ved konsultationen." }
+      "a": "Kontakt mig på telefon eller WhatsApp for at aftale en tid: ring på tlf. 28 68 93 84, skriv på WhatsApp eller skriv til copenhagencos@gmail.com. Behandlingen starter med opmåling, formgivning og farvevalg, og den endelige pris aftales ved konsultationen." }
   ]
 }
