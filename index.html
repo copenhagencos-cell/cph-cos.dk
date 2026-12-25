@@ -85,7 +85,38 @@
       .contact .sep, .contact br { display: none; }
       .contact .item { display: block; }
     }
+  
+    .links { margin-top: 30px; font-size: 16px; line-height: 2.2; color: var(--cream-soft); }
+    .links .t { display: block; margin-bottom: 2px; }
+    .links a { color: var(--cream); text-decoration: none; border-bottom: 1px solid rgba(196,173,148,.55); margin: 0 9px; white-space: nowrap; }
+    .links a:hover, .links a:focus-visible { color: #fff; border-bottom-color: var(--sand); }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BeautySalon",
+    "@id": "https://cph-cos.dk/#business",
+    "name": "Copenhagen Cosmetology",
+    "url": "https://cph-cos.dk/",
+    "logo": "https://cph-cos.dk/assets/img/icon-180.png",
+    "image": "https://cph-cos.dk/assets/img/og-image.jpg",
+    "description": "Lægeeksamineret kosmetolog i Herlev ved København. Ansigtsbehandlinger, microneedling, vipper og bryn, massage og permanent makeup til bryn og læber.",
+    "telephone": "+4528689384",
+    "email": "copenhagencos@gmail.com",
+    "priceRange": "95–1995 kr.",
+    "currenciesAccepted": "DKK",
+    "paymentAccepted": "MobilePay, kontant",
+    "address": { "@type": "PostalAddress", "addressLocality": "Herlev", "addressCountry": "DK" },
+    "areaServed": [
+      { "@type": "City", "name": "Herlev" },
+      { "@type": "City", "name": "København" },
+      { "@type": "City", "name": "Ballerup" },
+      { "@type": "City", "name": "Gladsaxe" }
+    ],
+    "founder": { "@type": "Person", "name": "Phattree Nancy Jensen", "jobTitle": "Kosmetolog og hudterapeut" },
+    "sameAs": ["https://www.instagram.com/nancyjensen231"]
+  }
+  </script>
 </head>
 <body>
   <main>
@@ -105,6 +136,11 @@
         <strong>Phattree Nancy Jensen</strong>
         CPH Cos &amp; PMU Artist<br>Copenhagen Cosmetology
       </div>
+
+      <nav class="links" aria-label="Læs mere">
+        <span class="t">Læs mere, mens vi holder pause</span>
+        <a href="behandlinger.html">Behandlinger &amp; priser</a> <a href="permanent-makeup.html">Permanent makeup</a> <a href="om.html">Om mig</a> <a href="faq.html">Spørgsmål &amp; svar</a> <a href="kontakt.html">Kontakt</a>
+      </nav>
 
       <div class="rule bottom"></div>
       <div class="contact">
